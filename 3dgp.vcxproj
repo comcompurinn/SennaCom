@@ -191,7 +191,9 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="framework_degug.cpp" />
     <ClCompile Include="framework_initialize.cpp" />
+    <ClCompile Include="framework_massage.cpp" />
     <ClCompile Include="framework_render.cpp" />
     <ClCompile Include="framework_update.cpp" />
     <ClCompile Include="imgui\imgui.cpp" />

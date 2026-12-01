@@ -55,6 +55,12 @@
     <ClCompile Include="framework_initialize.cpp">
       <Filter>Sources</Filter>
     </ClCompile>
+    <ClCompile Include="framework_degug.cpp">
+      <Filter>Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="framework_massage.cpp">
+      <Filter>Sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
