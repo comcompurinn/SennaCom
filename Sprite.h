@@ -12,10 +12,11 @@ public:
 	ID3D11InputLayout* input_layout;
 	ID3D11Buffer* vertex_buffer;
 	//メンバ関数定義
-	void render(ID3D11DeviceContext* immediate_context);
+	
 	//コンストラクタデストラクタ
 	Sprite(ID3D11Device* device);
 	~Sprite();
+	void render(ID3D11DeviceContext* immediate_context);
 	struct vertex
 	{
 		DirectX::XMFLOAT3 position;

@@ -66,7 +66,7 @@ bool framework::uninitialize()
 	swap_chain->Release();
 	render_target_view->Release();
 	depth_stencil_view->Release();
-
+	for (Sprite* p : sprites) delete p;
 	return true;
 }
 

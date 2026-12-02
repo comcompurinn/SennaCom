@@ -1,7 +1,8 @@
 #include"Sprite.h"
 #include"misc.h"
 #include<sstream>
-
+#include <memory>  // unique_ptr、make_unique
+#include <cstdio>  // FILE、freadなど
 Sprite::Sprite(ID3D11Device* device)
 {
 	struct vertex vertices[]  
@@ -29,8 +30,9 @@ Sprite::Sprite(ID3D11Device* device)
 	  _ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	}
 
-	{
+	
 	//頂点シェーダ―オブジェクトの生成
+	
 	const char* cso_name("Sprite_vs.cso");
 	FILE* fp{};
 	fopen_s(&fp,cso_name,"rb");
@@ -59,7 +61,7 @@ Sprite::Sprite(ID3D11Device* device)
 	}
 	//ピクセルシェーダーの生成
 
-	//頂点シェーダ―オブジェクトの生成
+	{
 	const char* cso_name("Sprite_ps.cso");
 	FILE* fp{};
 	fopen_s(&fp, cso_name, "rb");
@@ -73,7 +75,25 @@ Sprite::Sprite(ID3D11Device* device)
 
 	hr = device->CreatePixelShader(cso_data.get(), cso_sz, nullptr, &pixel_shader);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+	
+	}
 
+}
+void Sprite::render(ID3D11DeviceContext* immediate_context)
+{
+//頂点バッファのバインド
+	UINT stride{ sizeof(vertex) };
+	UINT offset{ 0 };
+	immediate_context->IASetVertexBuffers(0, 1, &vertex_buffer, &stride, &offset);
+	//プリミティブタイプののデータ順序のバインド
+	immediate_context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 
+	//入力レイアウトのバインド
+	immediate_context->IASetInputLayout(input_layout);
+	//シェーダーたちのバインド
+	immediate_context->VSSetShader(vertex_shader, nullptr, 0);
+	immediate_context->PSSetShader(pixel_shader, nullptr, 0);
+	//プリミティブの描画
+	immediate_context->Draw(4, 0);
 }
 

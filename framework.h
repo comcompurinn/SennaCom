@@ -13,6 +13,7 @@
 #include "imgui/imgui_internal.h"
 #include "imgui/imgui_impl_dx11.h"
 #include "imgui/imgui_impl_win32.h"
+#include"Sprite.h"
 extern LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 extern ImWchar glyphRangesJapanese[];
 #endif
@@ -47,6 +48,7 @@ private:
 	public:
 	//ã‚ğƒtƒ[ƒg‚Ö•ÏŠ·
 	int run();
+	Sprite* sprites[8];
 
 	LRESULT CALLBACK handle_message(
 		HWND hwnd,

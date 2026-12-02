@@ -75,8 +75,6 @@ bool framework::initialize()
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 
 	depth_stencil_buffer->Release();
-
-
 	// ④ビューポートの設定
 	D3D11_VIEWPORT viewport{};
 	viewport.TopLeftX = 0;
@@ -86,7 +84,8 @@ bool framework::initialize()
 	viewport.MinDepth = 0.0f;
 	viewport.MaxDepth = 1.0f;
 	immediate_context->RSSetViewports(1, &viewport);
-
+	//スプライトオブジェの生成
+	sprites[0] = new Sprite(device);
 
 
 
