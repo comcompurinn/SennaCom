@@ -29,7 +29,7 @@ Sprite::Sprite(ID3D11Device* device)
 	  _ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	}
 
-	
+	{
 	//頂点シェーダ―オブジェクトの生成
 	const char* cso_name("Sprite_vs.cso");
 	FILE* fp{};
@@ -57,8 +57,22 @@ Sprite::Sprite(ID3D11Device* device)
 		hr = device->CreateInputLayout(input_element_desc, _countof(input_element_desc), cso_data.get(), cso_sz, &input_layout);
 		_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	}
+	//ピクセルシェーダーの生成
 
+	//頂点シェーダ―オブジェクトの生成
+	const char* cso_name("Sprite_ps.cso");
+	FILE* fp{};
+	fopen_s(&fp, cso_name, "rb");
+	_ASSERT_EXPR_A(fp, "CSO file not found");
+	fseek(fp, 0, SEEK_END);
+	long cso_sz{ ftell(fp) };
+	fseek(fp, 0, SEEK_SET);
+	std::unique_ptr<unsigned char[]> cso_data{ std::make_unique<unsigned char[]>(cso_sz) };
+	fread(cso_data.get(), cso_sz, 1, fp);
+	fclose(fp);
 
+	hr = device->CreatePixelShader(cso_data.get(), cso_sz, nullptr, &pixel_shader);
+	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 
 
 }
