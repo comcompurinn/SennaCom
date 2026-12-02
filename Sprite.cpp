@@ -79,6 +79,13 @@ Sprite::Sprite(ID3D11Device* device)
 	}
 
 }
+Sprite::~Sprite()
+{
+	vertex_shader->Release();
+	pixel_shader->Release();
+	input_layout->Release();
+	vertex_buffer->Release();
+}
 void Sprite::render(ID3D11DeviceContext* immediate_context)
 {
 //頂点バッファのバインド

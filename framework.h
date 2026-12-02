@@ -48,7 +48,7 @@ private:
 	public:
 	//ã‚ğƒtƒ[ƒg‚Ö•ÏŠ·
 	int run();
-	Sprite* sprites[8];
+	Sprite* sprites[8]{};
 
 	LRESULT CALLBACK handle_message(
 		HWND hwnd,
