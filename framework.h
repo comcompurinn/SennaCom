@@ -2,7 +2,7 @@
 
 #include <windows.h>
 #include <tchar.h>
-#include <sstream>
+#include<cstdint>
 //ƒ†ƒjƒbƒg1
 #include <d3d11.h> 
 #include "misc.h"
@@ -54,6 +54,7 @@ private:
 		WPARAM wparam,
 		LPARAM lparam
 	);
+	private:
 	void calculate_frame_stats();
 	
 

@@ -1,4 +1,5 @@
 #include"framework.h"
+#include <sstream>
 
 
 void framework::calculate_frame_stats()
