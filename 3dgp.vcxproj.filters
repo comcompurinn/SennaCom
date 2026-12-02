@@ -55,10 +55,10 @@
     <ClCompile Include="framework_initialize.cpp">
       <Filter>Sources</Filter>
     </ClCompile>
-    <ClCompile Include="framework_degug.cpp">
+    <ClCompile Include="framework_debug.cpp">
       <Filter>Sources</Filter>
     </ClCompile>
-    <ClCompile Include="framework_massage.cpp">
+    <ClCompile Include="framework_message.cpp">
       <Filter>Sources</Filter>
     </ClCompile>
   </ItemGroup>
