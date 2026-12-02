@@ -11,6 +11,9 @@ Sprite::Sprite(ID3D11Device* device)
 		{ { -0.5, -0.5, 0 }, { 0, 0, 1, 1 } },
 		{ { +0.5, -0.5, 0 }, { 0, 1, 0, 1 } }
 	};
+	//頂点バッファ
+	HRESULT hr{ S_OK };
+			{
 	D3D11_BUFFER_DESC buffer_desc{};
 	buffer_desc.ByteWidth = sizeof(vertices);
 	buffer_desc.Usage = D3D11_USAGE_DEFAULT;
@@ -18,6 +21,45 @@ Sprite::Sprite(ID3D11Device* device)
 	buffer_desc.CPUAccessFlags = 0;
 	buffer_desc.MiscFlags = 0; 
 	buffer_desc.StructureByteStride = 0;
+	D3D11_SUBRESOURCE_DATA subresources_data{};
+	subresources_data.pSysMem = vertices;
+	subresources_data.SysMemPitch = 0;
+	subresources_data.SysMemSlicePitch = 0;
+	hr = device->CreateBuffer(&buffer_desc, &subresources_data, &vertex_buffer);
+	  _ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+	}
+
+	
+	//頂点シェーダ―オブジェクトの生成
+	const char* cso_name("Sprite_vs.cso");
+	FILE* fp{};
+	fopen_s(&fp,cso_name,"rb");
+	_ASSERT_EXPR_A(fp,"CSO file not found");
+	fseek(fp, 0, SEEK_END);
+	long cso_sz{ftell(fp)};
+	fseek(fp,0, SEEK_SET);
+	std::unique_ptr<unsigned char[]> cso_data {std::make_unique<unsigned char[]>(cso_sz)};
+	fread(cso_data.get(),cso_sz,1,fp);
+	fclose(fp);
+	
+	hr = device->CreateVertexShader(cso_data.get(), cso_sz, nullptr, &vertex_shader);
+	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+	
+	//入力レイアウトの生成
+	{
+		D3D11_INPUT_ELEMENT_DESC input_element_desc[]
+		{
+			{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0,
+			 D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+			{ "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0,
+			 D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 }
+		};
+		hr = device->CreateInputLayout(input_element_desc, _countof(input_element_desc), cso_data.get(), cso_sz, &input_layout);
+		_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+	}
+
+
+
 
 }
 
