@@ -16,7 +16,8 @@ public:
 	//コンストラクタデストラクタ
 	Sprite(ID3D11Device* device);
 	~Sprite();
-	void render(ID3D11DeviceContext* immediate_context);
+	void render(ID3D11DeviceContext* immediate_context,
+	float dx, float dy, float sx, float sy);
 	struct vertex
 	{
 		DirectX::XMFLOAT3 position;

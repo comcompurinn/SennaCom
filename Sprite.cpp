@@ -17,9 +17,9 @@ Sprite::Sprite(ID3D11Device* device)
 			{
 	D3D11_BUFFER_DESC buffer_desc{};
 	buffer_desc.ByteWidth = sizeof(vertices);
-	buffer_desc.Usage = D3D11_USAGE_DEFAULT;
+	buffer_desc.Usage = D3D11_USAGE_DYNAMIC;
 	buffer_desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-	buffer_desc.CPUAccessFlags = 0;
+	buffer_desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
 	buffer_desc.MiscFlags = 0; 
 	buffer_desc.StructureByteStride = 0;
 	D3D11_SUBRESOURCE_DATA subresources_data{};
@@ -86,8 +86,14 @@ Sprite::~Sprite()
 	input_layout->Release();
 	vertex_buffer->Release();
 }
-void Sprite::render(ID3D11DeviceContext* immediate_context)
+void Sprite::render(ID3D11DeviceContext* immediate_context,
+	float dx, float dy, float sx, float sy
+)
 {
+//スクリーンサイズの取得
+	D3D11_VIEWPORT viewport{};
+	UINT num_vewports{ 1 };
+	immediate_context->RSGetViewports(&num_vewports, &viewport);
 //頂点バッファのバインド
 	UINT stride{ sizeof(vertex) };
 	UINT offset{ 0 };
