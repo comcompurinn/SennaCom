@@ -1,11 +1,12 @@
+#pragma once
 #include<d3d11.h>
 #include<DirectXMath.h>
 
-//スプライトクラス作成
-	
+
 class Sprite
 {
 public:
+	//メンバ変数定義
 	ID3D11VertexShader* vertex_shader;
 	ID3D11PixelShader* pixel_shader;
 	ID3D11InputLayout* input_layout;
