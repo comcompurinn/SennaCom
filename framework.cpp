@@ -66,8 +66,14 @@ bool framework::uninitialize()
 	swap_chain->Release();
 	render_target_view->Release();
 	depth_stencil_view->Release();
-	for (Sprite* p : sprites) delete p;
-	
+	for (int i = 0; i < 3; ++i)
+	{
+		if (sampler_states[i] != nullptr)
+		{
+			sampler_states[i]->Release();
+			sampler_states[i] = nullptr;
+		}
+	}
 		
 	
 	return true;

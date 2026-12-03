@@ -49,7 +49,7 @@ private:
 	//ã‚ğƒtƒ[ƒg‚Ö•ÏŠ·
 	int run();
 	Sprite* sprites[8]{};
-	ID3D11SamplerState* sampler_states[3];
+	ID3D11SamplerState* sampler_states[3]{};
 
 	LRESULT CALLBACK handle_message(
 		HWND hwnd,
