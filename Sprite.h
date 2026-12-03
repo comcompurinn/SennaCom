@@ -17,7 +17,8 @@ public:
 	Sprite(ID3D11Device* device);
 	~Sprite();
 	void render(ID3D11DeviceContext* immediate_context,
-	float dx, float dy, float sx, float sy);
+		void update(float elapsed_time/*Elapsed seconds from last frame*/),
+	float dx, float dy, float dw, float dh);
 	struct vertex
 	{
 		DirectX::XMFLOAT3 position;
