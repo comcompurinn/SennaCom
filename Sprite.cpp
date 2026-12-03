@@ -104,6 +104,11 @@ Sprite::~Sprite()
 	pixel_shader->Release();
 	input_layout->Release();
 	vertex_buffer->Release();
+	if (shader_resource_view)
+	{
+		shader_resource_view->Release();
+		shader_resource_view = nullptr;
+	}
 }
 void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, 
    float dh, float r, float g, float b, float a,
@@ -204,6 +209,8 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	//シェーダーたちのバインド
 	immediate_context->VSSetShader(vertex_shader, nullptr, 0);
 	immediate_context->PSSetShader(pixel_shader, nullptr, 0);
+	immediate_context->PSSetShaderResources(0, 1, &shader_resource_view);
+	
 	//プリミティブの描画
 	immediate_context->Draw(4, 0);
 }
