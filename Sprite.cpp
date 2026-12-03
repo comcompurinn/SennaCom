@@ -3,14 +3,15 @@
 #include<sstream>
 #include <memory>  // unique_ptr、make_unique
 #include <cstdio>  // FILE、freadなど
-Sprite::Sprite(ID3D11Device* device)
+#include<WICTextureLoader.h>
+Sprite::Sprite(ID3D11Device* device,const wchar_t* filename)
 {
 	struct vertex vertices[]  
 	{
-		{ { -0.5, +0.5, 0 }, { 1, 1, 1, 1 } },
-		{ { +0.5, +0.5, 0 }, { 1, 0, 0, 1 } },
-		{ { -0.5, -0.5, 0 }, { 0, 0, 1, 1 } },
-		{ { +0.5, -0.5, 0 }, { 0, 1, 0, 1 } }
+          { { -1.0, +1.0, 0 }, { 1, 1, 1, 1 }, { 0, 0 } },
+          { { +1.0, +1.0, 0 }, { 1, 1, 1, 1 }, { 1, 0 } },
+          { { -1.0, -1.0, 0 }, { 1, 1, 1, 1 }, { 0, 1 } },
+          { { +1.0, -1.0, 0 }, { 1, 1, 1, 1 }, { 1, 1 } },
 	};
 	//頂点バッファ
 	HRESULT hr{ S_OK };
@@ -54,7 +55,9 @@ Sprite::Sprite(ID3D11Device* device)
 			{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0,
 			 D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
 			{ "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0,
-			 D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 }
+			 D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+			 { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0,
+			 D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
 		};
 		hr = device->CreateInputLayout(input_element_desc, _countof(input_element_desc), cso_data.get(), cso_sz, &input_layout);
 		_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
@@ -76,6 +79,19 @@ Sprite::Sprite(ID3D11Device* device)
 	hr = device->CreatePixelShader(cso_data.get(), cso_sz, nullptr, &pixel_shader);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	
+	}
+	//画像ファイルのロードのため
+	ID3D11Resource* resource{};
+	hr = DirectX::CreateWICTextureFromFile(device, filename, &resource, &shader_resource_view);
+	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+	resource->Release();
+	//テクスチャ情報取得
+	{
+		ID3D11Texture2D* texture2d{ };
+		hr = resource->QueryInterface<ID3D11Texture2D>(&texture2d);
+		_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+		texture2d->GetDesc(&texture2d_desc);
+		texture2d->Release();
 	}
 
 }
@@ -160,6 +176,13 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
 
 		vertices[0].color = vertices[1].color =
 		vertices[2].color = vertices[3].color = { r, g, b, a };
+
+
+
+		vertices[0].texcood = { 0, 0 };
+		vertices[1].texcood = { 1, 0 };
+		vertices[2].texcood = { 0, 1 };
+		vertices[3].texcood = { 1, 1 };
 	}
 	
 	immediate_context->Unmap(vertex_buffer, 0);

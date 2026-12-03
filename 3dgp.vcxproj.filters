@@ -20,6 +20,12 @@
     <Filter Include="imgui">
       <UniqueIdentifier>{5d2ed881-4062-49d0-a1ce-86240074d016}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shaders\Sprite">
+      <UniqueIdentifier>{74c47456-b5e2-47ca-9458-c5597f5f6188}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shaders\Header">
+      <UniqueIdentifier>{bdfd45ae-12ec-4d23-8eea-336ebd3f78b6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="framework.cpp">
@@ -104,16 +110,16 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Shader\Sprite.hlsli">
-      <Filter>Shaders</Filter>
-    </None>
+    <FxCompile Include="Shader\Sprite_ps.hlsl">
+      <Filter>Shaders\Sprite</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\Sprite_vs.hlsl">
+      <Filter>Shaders\Sprite</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Shader\Sprite_vs.hlsl">
-      <Filter>Shaders</Filter>
-    </FxCompile>
-    <FxCompile Include="Shader\Sprite_ps.hlsl">
-      <Filter>Shaders</Filter>
-    </FxCompile>
+    <None Include="Shader\Sprite.hlsli">
+      <Filter>Shaders\Header</Filter>
+    </None>
   </ItemGroup>
 </Project>
