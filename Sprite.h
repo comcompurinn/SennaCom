@@ -24,7 +24,7 @@ public:
 
 	private:
 		//	頂点バッファアップデート関数
-		void update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, float dh);
+		void update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, float dh, float r, float g, float b, float a);
 	struct vertex
 	{
 		DirectX::XMFLOAT3 position;

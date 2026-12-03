@@ -86,7 +86,7 @@ Sprite::~Sprite()
 	input_layout->Release();
 	vertex_buffer->Release();
 }
-void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, float dh)
+void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, float dh, float r, float g, float b, float a)
 {
 
 	//スクリーンサイズの取得
@@ -129,7 +129,10 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
 		vertices[1].position = { x1, y1 , 0 };
 		vertices[2].position = { x2, y2 , 0 };
 		vertices[3].position = { x3, y3 , 0 };
-		vertices[0].color = vertices[1].color = vertices[2].color = vertices[3].color = { 1, 1, 1, 1 };
+
+
+		vertices[0].color = vertices[1].color =
+		vertices[2].color = vertices[3].color = { r, g, b, a };
 	}
 	immediate_context->Unmap(vertex_buffer, 0);
 }
@@ -137,7 +140,7 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	float dx, float dy, float dw, float dh, float r, float g, float b, float a
 )
 {
-	update_vertex_buffer(immediate_context, dx, dy, dw, dh);
+	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a);
 
 	UINT stride{ sizeof(vertex) };
 	UINT offset{ 0 };
