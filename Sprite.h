@@ -17,7 +17,10 @@ public:
 	Sprite(ID3D11Device* device);
 	~Sprite();
 	void render(ID3D11DeviceContext* immediate_context,
-	float dx, float dy, float dw, float dh);
+	float dx, float dy, float dw, float dh,
+		float r, float g, float b, float a
+	 
+	 );
 
 	private:
 		//	頂点バッファアップデート関数

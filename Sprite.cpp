@@ -134,7 +134,7 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
 	immediate_context->Unmap(vertex_buffer, 0);
 }
 void Sprite::render(ID3D11DeviceContext* immediate_context,
-	float dx, float dy, float dw, float dh
+	float dx, float dy, float dw, float dh, float r, float g, float b, float a
 )
 {
 	update_vertex_buffer(immediate_context, dx, dy, dw, dh);
