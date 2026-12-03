@@ -87,13 +87,38 @@ Sprite::~Sprite()
 	vertex_buffer->Release();
 }
 void Sprite::render(ID3D11DeviceContext* immediate_context,
-	float dx, float dy, float sx, float sy
+	float dx, float dy, float dw, float dh
 )
 {
 //スクリーンサイズの取得
 	D3D11_VIEWPORT viewport{};
 	UINT num_vewports{ 1 };
 	immediate_context->RSGetViewports(&num_vewports, &viewport);
+
+	// left-top 
+	 float x0{ dx };
+	  float y0{ dy };
+	  // right-top
+	  float x1{ dx + dw };
+	  float y1{ dy };
+	  // left-bottom
+	  float x2{ dx };
+	  float y2{ dy + dh };
+	  // right-bottom
+	  float x3{ dx + dw };
+	  float y3{ dy + dh };
+
+
+	  x0 = 2.0f * x0 / viewport.Width - 1.0f;
+	  y0 = 1.0f - 2.0f * y0 / viewport.Height;
+	  x1 = 2.0f * x1 / viewport.Width - 1.0f;
+	  y1 = 1.0f - 2.0f * y1 / viewport.Height;
+	  x2 = 2.0f * x2 / viewport.Width - 1.0f;
+	  y2 = 1.0f - 2.0f * y2 / viewport.Height;
+	  x3 = 2.0f * x3 / viewport.Width - 1.0f;
+	  y3 = 1.0f - 2.0f * y3 / viewport.Height;
+
+
 //頂点バッファのバインド
 	UINT stride{ sizeof(vertex) };
 	UINT offset{ 0 };
