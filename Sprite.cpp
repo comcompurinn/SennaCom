@@ -79,20 +79,7 @@ Sprite::Sprite(ID3D11Device* device)
 	}
 
 }
-//	角度関数オブジェクト
-auto rotate = [](float& x, float& y, float cx, float cy, float angle)
-	{
-		x -= cx;
-		y -= cy;
-		float cos{ cosf(DirectX::XMConvertToRadians(angle)) };
-		float sin{ sinf(DirectX::XMConvertToRadians(angle)) };
-		float tx{x}, ty{y};
-		x == cos * tx + -sin * ty;
-		y = sin * tx + cos * ty;
-		x += cx;
-		y += cy;
 
-	};
 
 
 Sprite::~Sprite()
@@ -106,6 +93,20 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
    float dh, float r, float g, float b, float a,
    float angle)
 {
+	//	角度関数オブジェクト
+	auto rotate = [](float& x, float& y, float cx, float cy, float angle)
+		{
+			x -= cx;
+			y -= cy;
+			float cos{ cosf(DirectX::XMConvertToRadians(angle)) };
+			float sin{ sinf(DirectX::XMConvertToRadians(angle)) };
+			float tx{ x }, ty{ y };
+			x == cos * tx + -sin * ty;
+			y = sin * tx + cos * ty;
+			x += cx;
+			y += cy;
+
+		};
 
 	//スクリーンサイズの取得
 	D3D11_VIEWPORT viewport{};
