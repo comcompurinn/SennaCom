@@ -123,6 +123,13 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
 	// right-bottom
 	float x3{ dx + dw };
 	float y3{ dy + dh };
+	//回転の中心を矩形の中心点にした場合
+	float cx = dx + dw * 0.5f;
+	float cy = dy + dh * 0.5f;
+	rotate(x0, y0, cx, cy, angle);
+	rotate(x1, y1, cx, cy, angle);
+	rotate(x2, y2, cx, cy, angle);
+	rotate(x3, y3, cx, cy, angle);
 
 	//NDC座標系への変換
 	x0 = 2.0f * x0 / viewport.Width - 1.0f;
@@ -133,6 +140,7 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
 	y2 = 1.0f - 2.0f * y2 / viewport.Height;
 	x3 = 2.0f * x3 / viewport.Width - 1.0f;
 	y3 = 1.0f - 2.0f * y3 / viewport.Height;
+
 
 	//計算kじぇっかで頂点バッファオブジェクトの更新
 	HRESULT hr{ S_OK };
@@ -152,13 +160,7 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
 		vertices[0].color = vertices[1].color =
 		vertices[2].color = vertices[3].color = { r, g, b, a };
 	}
-	//回転の中心を矩形の中心点にした場合
-	float cx = dx + dw * 0.5f;
-	float cy = dy + dh * 0.5f;
-	rotate(x0, y0, cx, cy, angle);
-	rotate(x1, y1, cx, cy, angle);
-	rotate(x2, y2, cx, cy, angle);
-	rotate(x3, y3, cx, cy, angle);
+	
 	immediate_context->Unmap(vertex_buffer, 0);
 }
 void Sprite::render(ID3D11DeviceContext* immediate_context,
