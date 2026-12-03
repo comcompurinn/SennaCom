@@ -21,7 +21,7 @@ extern ImWchar glyphRangesJapanese[];
 #define SCREEN_WIDTH 1680
 #define SCREEN_HEIGHT 920
 #define FULLSCREEN FALSE
-#define APPLICATION_NAME L"X3DGP"
+#define APPLICATION_NAME L"SENNA_CORE"
 
 
 class framework

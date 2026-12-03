@@ -17,8 +17,11 @@ public:
 	Sprite(ID3D11Device* device);
 	~Sprite();
 	void render(ID3D11DeviceContext* immediate_context,
-		void update(float elapsed_time/*Elapsed seconds from last frame*/),
 	float dx, float dy, float dw, float dh);
+
+	private:
+		//	頂点バッファアップデート関数
+		void update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, float dh);
 	struct vertex
 	{
 		DirectX::XMFLOAT3 position;
