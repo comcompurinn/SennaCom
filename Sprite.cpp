@@ -101,7 +101,7 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
 			float cos{ cosf(DirectX::XMConvertToRadians(angle)) };
 			float sin{ sinf(DirectX::XMConvertToRadians(angle)) };
 			float tx{ x }, ty{ y };
-			x == cos * tx + -sin * ty;
+			x = cos * tx + -sin * ty;
 			y = sin * tx + cos * ty;
 			x += cx;
 			y += cy;
