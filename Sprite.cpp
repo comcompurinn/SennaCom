@@ -79,6 +79,22 @@ Sprite::Sprite(ID3D11Device* device)
 	}
 
 }
+//	角度関数オブジェクト
+auto rotate = [](float& x, float& y, float cx, float cy, float angle)
+	{
+		x -= cx;
+		y -= cy;
+		float cos{ cosf(DirectX::XMConvertToRadians(angle)) };
+		float sin{ sinf(DirectX::XMConvertToRadians(angle)) };
+		float tx{x}, ty{y};
+		x == cos * tx + -sin * ty;
+		y = sin * tx + cos * ty;
+		x += cx;
+		y += cy;
+
+	};
+
+
 Sprite::~Sprite()
 {
 	vertex_shader->Release();
@@ -86,7 +102,9 @@ Sprite::~Sprite()
 	input_layout->Release();
 	vertex_buffer->Release();
 }
-void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, float dh, float r, float g, float b, float a)
+void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, 
+   float dh, float r, float g, float b, float a,
+   float angle)
 {
 
 	//スクリーンサイズの取得
@@ -134,13 +152,20 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
 		vertices[0].color = vertices[1].color =
 		vertices[2].color = vertices[3].color = { r, g, b, a };
 	}
+	//回転の中心を矩形の中心点にした場合
+	float cx = dx + dw * 0.5f;
+	float cy = dy + dh * 0.5f;
+	rotate(x0, y0, cx, cy, angle);
+	rotate(x1, y1, cx, cy, angle);
+	rotate(x2, y2, cx, cy, angle);
+	rotate(x3, y3, cx, cy, angle);
 	immediate_context->Unmap(vertex_buffer, 0);
 }
 void Sprite::render(ID3D11DeviceContext* immediate_context,
-	float dx, float dy, float dw, float dh, float r, float g, float b, float a
+	float dx, float dy, float dw, float dh, float r, float g, float b, float a,float angle
 )
 {
-	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a);
+	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a,angle);
 
 	UINT stride{ sizeof(vertex) };
 	UINT offset{ 0 };

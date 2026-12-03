@@ -18,13 +18,13 @@ public:
 	~Sprite();
 	void render(ID3D11DeviceContext* immediate_context,
 	float dx, float dy, float dw, float dh,
-		float r, float g, float b, float a
+		float r, float g, float b, float a, float angle
 	 
 	 );
 
 	private:
 		//	頂点バッファアップデート関数
-		void update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, float dh, float r, float g, float b, float a);
+		void update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, float dh, float r, float g, float b, float a,float angle );
 	struct vertex
 	{
 		DirectX::XMFLOAT3 position;

@@ -16,7 +16,7 @@ void framework::render(float elapsed_time/*Elapsed seconds from last frame*/)
 		D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.0f, 0);
 	immediate_context->OMSetRenderTargets(1, &render_target_view, depth_stencil_view);
 
-	sprites[0]->render(immediate_context, 0, 0, 100, 100, 0.0f, 1.0f, 1.0f, 0.5f);
+	sprites[0]->render(immediate_context, 600, 50, 100, 100, 0.0f, 1.0f, 1.0f, 0.5f,30);
 
 #ifdef USE_IMGUI
 	ImGui::Render();
