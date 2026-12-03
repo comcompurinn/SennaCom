@@ -105,6 +105,17 @@ void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float 
 	// right-bottom
 	float x3{ dx + dw };
 	float y3{ dy + dh };
+
+	//NDC座標系への変換
+	x0 = 2.0f * x0 / viewport.Width - 1.0f;
+	y0 = 1.0f - 2.0f * y0 / viewport.Height;
+	x1 = 2.0f * x1 / viewport.Width - 1.0f;
+	y1 = 1.0f - 2.0f * y1 / viewport.Height;
+	x2 = 2.0f * x2 / viewport.Width - 1.0f;
+	y2 = 1.0f - 2.0f * y2 / viewport.Height;
+	x3 = 2.0f * x3 / viewport.Width - 1.0f;
+	y3 = 1.0f - 2.0f * y3 / viewport.Height;
+
 	//計算kじぇっかで頂点バッファオブジェクトの更新
 	HRESULT hr{ S_OK };
 	D3D11_MAPPED_SUBRESOURCE mapped_subresource{};
