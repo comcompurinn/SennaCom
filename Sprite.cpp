@@ -111,8 +111,9 @@ Sprite::~Sprite()
 	}
 }
 void Sprite::update_vertex_buffer(ID3D11DeviceContext* immediate_context, float dx, float dy, float dw, 
-   float dh, float r, float g, float b, float a,
-   float angle)
+   float dh, float r, float g, float b, float a, float angle,
+	float sx, float sy, float sw, float sh
+   )
 {
 	//	角度関数オブジェクト
 	auto rotate = [](float& x, float& y, float cx, float cy, float angle)
@@ -196,7 +197,7 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	float dx, float dy, float dw, float dh, float r, float g, float b, float a,float angle
 )
 {
-	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a,angle);
+	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a,angle, 0, 0, 0, 0);
 
 	UINT stride{ sizeof(vertex) };
 	UINT offset{ 0 };
@@ -220,7 +221,7 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	int sx, int sy, int sw, int sh
 )
 {
-	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a, angle);
+	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a, angle, sx, sy, sw, sh);
 	UINT stride{ sizeof(vertex) };
 	UINT offset{ 0 };
 	immediate_context->IASetVertexBuffers(0, 1, &vertex_buffer, &stride, &offset);
