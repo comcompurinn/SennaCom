@@ -19,7 +19,8 @@ void framework::render(float elapsed_time/*Elapsed seconds from last frame*/)
 	immediate_context->PSSetSamplers(0, 3, sampler_states);
 
 	// Render the first sprite
-	sprites[0]->render(immediate_context, 600, 50, 100, 100, 0.0f, 1.0f, 1.0f, 0.5f,30);
+	sprites[0]->render(immediate_context, 100, 100, 500, 500, 1, 1, 1, 1, 45);
+	sprites[1]->render(immediate_context, 700, 200, 200, 200, 1, 1, 1, 1, 45, 0, 0, 140, 240);
 
 #ifdef USE_IMGUI
 	ImGui::Render();

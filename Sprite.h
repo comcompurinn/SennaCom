@@ -24,8 +24,14 @@ public:
 	void render(ID3D11DeviceContext* immediate_context,
 	float dx, float dy, float dw, float dh,
 		float r, float g, float b, float a, float angle
-	 
 	 );
+	 
+	 //スプライトシート用オーバーライド
+	void render(ID3D11DeviceContext* immediate_context,
+		float dx, float dy, float dw, float dh,
+		float r, float g, float b, float a, float angle,
+		int sx, int sy, int sw, int sh
+	);
 
 	private:
 		//	頂点バッファアップデート関数

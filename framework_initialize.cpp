@@ -110,6 +110,8 @@ bool framework::initialize()
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	//スプライトオブジェの生成
 	sprites[0] = new Sprite(device , L".\\resources\\cyberpunk.jpg");
+	sprites[1] = new Sprite(device, L".\\resources\\player-sprites.png");
+
 
 
 
