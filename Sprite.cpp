@@ -170,7 +170,7 @@ float r, float g, float b, float a, float angle,
 	//計算kじぇっかで頂点バッファオブジェクトの更新
 	HRESULT hr{ S_OK };
 	D3D11_MAPPED_SUBRESOURCE mapped_subresource{};
-	hr = immediate_context->Map(Sprite::vertex_buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped_subresource);
+	hr = immediate_context->Map(vertex_buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped_subresource);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 
 	vertex* vertices{ reinterpret_cast<vertex*>(mapped_subresource.pData) };
@@ -220,7 +220,7 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 //スプライトシート用オーバーライド
 void Sprite::render(ID3D11DeviceContext* immediate_context,
 	float dx, float dy, float dw, float dh, float r, float g, float b, float a, float angle,
-	int sx, int sy, int sw, int sh
+	float  sx, float sy, float sw, float sh
 )
 {
 	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a, angle, sx, sy, sw, sh);
@@ -243,7 +243,7 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	//頂点バッファの更新
 	D3D11_MAPPED_SUBRESOURCE mapped_subresource{};
 	HRESULT hr{ S_OK };
-	hr = immediate_context->Map(Sprite::vertex_buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped_subresource);
+	hr = immediate_context->Map(vertex_buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped_subresource);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	vertex* vertices{ reinterpret_cast<vertex*>(mapped_subresource.pData) };
 	if (vertices != nullptr)

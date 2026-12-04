@@ -30,7 +30,7 @@ public:
 	void render(ID3D11DeviceContext* immediate_context,
 		float dx, float dy, float dw, float dh,
 		float r, float g, float b, float a, float angle,
-		int sx, int sy, int sw, int sh
+		float sx, float sy, float sw, float sh
 	);
 
 	private:
@@ -38,7 +38,7 @@ public:
 		void update_vertex_buffer(ID3D11DeviceContext* immediate_context, 
 			float dx, float dy, float dw, float dh, float r,
 			float g, float b, float a,float angle ,
-			int sx , int sy	, int sw, int sh 
+			float sx , float sy	, float sw, float sh 
 		);
 	struct vertex
 	{
