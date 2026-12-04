@@ -214,4 +214,45 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	//プリミティブの描画
 	immediate_context->Draw(4, 0);
 }
+//スプライトシート用オーバーライド
+void Sprite::render(ID3D11DeviceContext* immediate_context,
+	float dx, float dy, float dw, float dh, float r, float g, float b, float a, float angle,
+	int sx, int sy, int sw, int sh
+)
+{
+	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a, angle);
+	UINT stride{ sizeof(vertex) };
+	UINT offset{ 0 };
+	immediate_context->IASetVertexBuffers(0, 1, &vertex_buffer, &stride, &offset);
+	//プリミティブタイプののデータ順序のバインド
+	immediate_context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
+	//入力レイアウトのバインド
+	immediate_context->IASetInputLayout(input_layout);
+	//シェーダーたちのバインド
+	immediate_context->VSSetShader(vertex_shader, nullptr, 0);
+	immediate_context->PSSetShader(pixel_shader, nullptr, 0);
+	immediate_context->PSSetShaderResources(0, 1, &shader_resource_view);
+	//スプライトシート用テクスチャ座標計算
+	float u0 = static_cast<float>(sx) / texture2d_desc.Width;
+	float v0 = static_cast<float>(sy) / texture2d_desc.Height;
+	float u1 = static_cast<float>(sx + sw) / texture2d_desc.Width;
+	float v1 = static_cast<float>(sy + sh) / texture2d_desc.Height;
+	//頂点バッファの更新
+	D3D11_MAPPED_SUBRESOURCE mapped_subresource{};
+	HRESULT hr{ S_OK };
+	hr = immediate_context->Map(vertex_buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped_subresource);
+	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+	vertex* vertices{ reinterpret_cast<vertex*>(mapped_subresource.pData) };
+	if (vertices != nullptr)
+	{
+		vertices[0].texcood = { u0 , v0 };
+		vertices[1].texcood = { u1 , v0 };
+		vertices[2].texcood = { u0 , v1 };
+		vertices[3].texcood = { u1 , v1 };
+	}
+	immediate_context->Unmap(vertex_buffer, 0);
+	//プリミティブの描画
+	immediate_context->Draw(4, 0);
+
+	}
 
