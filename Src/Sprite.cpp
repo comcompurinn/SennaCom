@@ -205,27 +205,13 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	float dx, float dy, float dw, float dh, float r, float g, float b, float a,float angle
 )
 {
-	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a,angle, 0.0f, 0.0f,
+	render(immediate_context, dx, dy, dw, dh,
+		r, g, b, a, angle,
+		0.0f, 0.0f,
 		static_cast<float>(texture2d_desc.Width),
 		static_cast<float>(texture2d_desc.Height));
-
-	UINT stride{ sizeof(vertex) };
-	UINT offset{ 0 };
-	immediate_context->IASetVertexBuffers(0, 1, &vertex_buffer, &stride, &offset);
-	//プリミティブタイプののデータ順序のバインド
-	immediate_context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
-
-	//入力レイアウトのバインド
-	immediate_context->IASetInputLayout(input_layout);
-	//シェーダーたちのバインド
-	immediate_context->VSSetShader(vertex_shader, nullptr, 0);
-	immediate_context->PSSetShader(pixel_shader, nullptr, 0);
-	immediate_context->PSSetShaderResources(0, 1, &shader_resource_view);
-	
-	//プリミティブの描画
-	immediate_context->Draw(4, 0);
 }
-//スプライトシート用オーバーライド
+//スプライトシート用オーバーロード
 void Sprite::render(ID3D11DeviceContext* immediate_context,
 	float dx, float dy, float dw, float dh, float r, float g, float b, float a, float angle,
 	float  sx, float sy, float sw, float sh
