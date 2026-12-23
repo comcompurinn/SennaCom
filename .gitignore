@@ -409,3 +409,7 @@ Desktop.ini
 Notes.local.txt
 Settings.local.json
 .md
+
+# Nightingale build outputs and downloaded dependencies
+/build/
+/ThirdParty/download/
