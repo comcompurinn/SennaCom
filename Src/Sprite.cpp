@@ -245,7 +245,6 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	immediate_context->PSSetShaderResources(0, 1, &shader_resource_view);
 	
 	
-	immediate_context->Unmap(vertex_buffer, 0);
 	//プリミティブの描画
 	immediate_context->Draw(4, 0);
 
