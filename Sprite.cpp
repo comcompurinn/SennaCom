@@ -84,7 +84,7 @@ Sprite::Sprite(ID3D11Device* device,const wchar_t* filename)
 	ID3D11Resource* resource{};
 	hr = DirectX::CreateWICTextureFromFile(device, filename, &resource, &shader_resource_view);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
-	resource->Release();
+	
 	//テクスチャ情報取得
 	{
 		ID3D11Texture2D* texture2d{ };
@@ -92,6 +92,7 @@ Sprite::Sprite(ID3D11Device* device,const wchar_t* filename)
 		_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 		texture2d->GetDesc(&texture2d_desc);
 		texture2d->Release();
+		resource->Release();
 	}
 
 }
@@ -170,6 +171,11 @@ float r, float g, float b, float a, float angle,
 	//計算kじぇっかで頂点バッファオブジェクトの更新
 	HRESULT hr{ S_OK };
 	D3D11_MAPPED_SUBRESOURCE mapped_subresource{};
+	//スプライトシート用テクスチャ座標計算
+	float u0 = static_cast<float>(sx) / texture2d_desc.Width;
+	float v0 = static_cast<float>(sy) / texture2d_desc.Height;
+	float u1 = static_cast<float>(sx + sw) / texture2d_desc.Width;
+	float v1 = static_cast<float>(sy + sh) / texture2d_desc.Height;
 	hr = immediate_context->Map(vertex_buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped_subresource);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 
@@ -187,10 +193,10 @@ float r, float g, float b, float a, float angle,
 
 
 
-		vertices[0].texcood = { 0, 0 };
-		vertices[1].texcood = { 1, 0 };
-		vertices[2].texcood = { 0, 1 };
-		vertices[3].texcood = { 1, 1 };
+		vertices[0].texcood = { u0, v0 };
+		vertices[1].texcood = { u1, v0 };
+		vertices[2].texcood = { u0, v1 };
+		vertices[3].texcood = { u1, v1 };
 	}
 	
 	immediate_context->Unmap(vertex_buffer, 0);
@@ -199,7 +205,9 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	float dx, float dy, float dw, float dh, float r, float g, float b, float a,float angle
 )
 {
-	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a,angle, 0, 0, 0, 0);
+	update_vertex_buffer(immediate_context, dx, dy, dw, dh, r, g, b, a,angle, 0.0f, 0.0f,
+		static_cast<float>(texture2d_desc.Width),
+		static_cast<float>(texture2d_desc.Height));
 
 	UINT stride{ sizeof(vertex) };
 	UINT offset{ 0 };
@@ -235,24 +243,8 @@ void Sprite::render(ID3D11DeviceContext* immediate_context,
 	immediate_context->VSSetShader(vertex_shader, nullptr, 0);
 	immediate_context->PSSetShader(pixel_shader, nullptr, 0);
 	immediate_context->PSSetShaderResources(0, 1, &shader_resource_view);
-	//スプライトシート用テクスチャ座標計算
-	float u0 = static_cast<float>(sx) / texture2d_desc.Width;
-	float v0 = static_cast<float>(sy) / texture2d_desc.Height;
-	float u1 = static_cast<float>(sx + sw) / texture2d_desc.Width;
-	float v1 = static_cast<float>(sy + sh) / texture2d_desc.Height;
-	//頂点バッファの更新
-	D3D11_MAPPED_SUBRESOURCE mapped_subresource{};
-	HRESULT hr{ S_OK };
-	hr = immediate_context->Map(vertex_buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped_subresource);
-	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
-	vertex* vertices{ reinterpret_cast<vertex*>(mapped_subresource.pData) };
-	if (vertices != nullptr)
-	{
-		vertices[0].texcood = { u0 , v0 };
-		vertices[1].texcood = { u1 , v0 };
-		vertices[2].texcood = { u0 , v1 };
-		vertices[3].texcood = { u1 , v1 };
-	}
+	
+	
 	immediate_context->Unmap(vertex_buffer, 0);
 	//プリミティブの描画
 	immediate_context->Draw(4, 0);
