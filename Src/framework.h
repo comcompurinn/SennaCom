@@ -50,6 +50,7 @@ private:
 	int run();
 	Sprite* sprites[8]{};
 	ID3D11SamplerState* sampler_states[3]{};
+	ID3D11DepthStencilState* depth_stencil_states[4]{};
 
 	LRESULT CALLBACK handle_message(
 		HWND hwnd,

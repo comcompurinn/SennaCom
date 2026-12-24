@@ -5,7 +5,7 @@ bool framework::initialize()
 	HRESULT hr{ S_OK };
 	FLOAT color[]{ 0.0, 0.0f, 0.0f, 1.0f };
 	UINT create_device_flags{ 0 };
-#ifdef DEBUG
+#ifdef _DEBUG
 
 	create_device_flags |= D3D11_CREATE_DEVICE_DEBUG;
 
@@ -102,11 +102,57 @@ bool framework::initialize()
 	sampler_desc.MinLOD = 0.0f;
 	sampler_desc.MaxLOD = D3D11_FLOAT32_MAX;
 
-	hr = device->CreateSamplerState(&sampler_desc, &sampler_states[1]);
+	// ポイントサンプリング
+sampler_desc.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
+hr = device->CreateSamplerState(&sampler_desc, &sampler_states[0]);
+_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+
+// リニアサンプリング
+sampler_desc.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR;
+hr = device->CreateSamplerState(&sampler_desc, &sampler_states[1]);
+_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+
+// 異方性フィルタリング
+sampler_desc.Filter = D3D11_FILTER_ANISOTROPIC;
+hr = device->CreateSamplerState(&sampler_desc, &sampler_states[2]);
+_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+	//深度ステンシルステートの生成
+	// 深度ステンシルステートの生成
+	D3D11_DEPTH_STENCIL_DESC depth_stencil_desc{};
+	//有効無効
+	depth_stencil_desc.DepthEnable = TRUE;
+  //書き込みを有効化
+	depth_stencil_desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
+	//手前または同じ深度度なら描画を「許可
+	depth_stencil_desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+
+	hr = device->CreateDepthStencilState(
+		&depth_stencil_desc, &depth_stencil_states[0]);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
-	sampler_desc.Filter = D3D11_FILTER_ANISOTROPIC;
-	//下なんヤッケ？
-	hr = device->CreateSamplerState(&sampler_desc, &sampler_states[2]);
+	// 深度テストON・書き込みOFF
+	depth_stencil_desc.DepthEnable = TRUE;
+	depth_stencil_desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
+	depth_stencil_desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+
+	hr = device->CreateDepthStencilState(
+		&depth_stencil_desc, &depth_stencil_states[1]);
+	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+
+	// 深度テストON・書き込みOFF
+	depth_stencil_desc.DepthEnable = FALSE;
+	depth_stencil_desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
+	depth_stencil_desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+
+	hr = device->CreateDepthStencilState(
+		&depth_stencil_desc, &depth_stencil_states[2]);
+	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
+	// 深度テストON・書き込みOFF
+	depth_stencil_desc.DepthEnable = FALSE;
+	depth_stencil_desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
+	depth_stencil_desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+
+	hr = device->CreateDepthStencilState(
+		&depth_stencil_desc, &depth_stencil_states[3]);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	//スプライトオブジェの生成
 	sprites[0] = new Sprite(device , L".\\resources\\cyberpunk.jpg");

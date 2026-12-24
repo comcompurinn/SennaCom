@@ -60,7 +60,15 @@ int framework::run()
 
 bool framework::uninitialize()
 {
-
+	// スプライトの解放
+	for (int i = 0; i < 8; ++i)
+	{
+		if (sprites[i] != nullptr)
+		{
+			delete sprites[i];
+			sprites[i] = nullptr;
+		}
+	}
 	device->Release();
 	immediate_context->Release();
 	swap_chain->Release();
@@ -72,6 +80,18 @@ bool framework::uninitialize()
 		{
 			sampler_states[i]->Release();
 			sampler_states[i] = nullptr;
+		}
+
+
+	}
+
+	// 深度ステンシルステートの解放
+	for (int i = 0; i < 4; ++i)
+	{
+		if (depth_stencil_states[i] != nullptr)
+		{
+			depth_stencil_states[i]->Release();
+			depth_stencil_states[i] = nullptr;
 		}
 	}
 		
